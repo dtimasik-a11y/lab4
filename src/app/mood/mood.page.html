@@ -1,109 +1,41 @@
-<ion-content [fullscreen]="true" class="mood-content">
-  <main class="mood-screen">
-
-    <header class="top-bar">
-      <div class="brand-icon" aria-hidden="true">🎬</div>
-
-      <div class="brand-name">
-        FILM<span>MOOD</span>
-      </div>
-
-      <span class="step-label">03 / 05</span>
+<ion-content [fullscreen]="true" class="fm-content">
+  <main class="fm-page">
+    <header class="fm-header">
+      <div class="fm-brand"><span class="fm-logo"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="8" y="8" width="84" height="84" rx="10"/>
+  <path d="M27 8v84M73 8v84M8 29h19M8 50h84M8 71h19M73 29h19M73 71h19"/>
+</svg></span><span>FILMMOOD</span></div>
+      <span class="fm-step">3 / 5</span>
     </header>
-
-    <div
-      class="progress-track"
-      role="progressbar"
-      aria-label="Прогрес проходження"
-      aria-valuemin="1"
-      aria-valuemax="5"
-      aria-valuenow="3"
-    >
-      <div class="progress-fill"></div>
+    <div class="fm-progress" role="progressbar" aria-label="Крок" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3"><div style="width: 60%"></div></div>
+    <h1 class="fm-title">Обери настрій</h1>
+    <p class="fm-subtitle">Який у тебе настрій сьогодні?</p>
+    <div class="fm-grid" role="group" aria-label="Обери настрій">
+      @for (option of filmMoodService.moods; track option.id) {
+        <button type="button" class="fm-option" [class.selected]="filmMoodService.selectedMood() === option.id"
+          [attr.aria-pressed]="filmMoodService.selectedMood() === option.id" (click)="selectMood(option.id)">
+          <span class="fm-option-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              @switch (option.id) {
+                @case ('happy') { <circle cx="12" cy="12" r="9"/><path d="M8 14c1 3 7 3 8 0M9 9h.01M15 9h.01"/> }
+                @case ('energetic') { <path d="m13 2-9 12h7l-1 8 10-12h-8l1-8Z"/> }
+                @case ('sad') { <circle cx="12" cy="12" r="9"/><path d="M8 16c1-3 7-3 8 0M9 9h.01M15 9h.01"/> }
+                @case ('romantic') { <path d="M20.8 8.5c0 4.2-8.8 10-8.8 10s-8.8-5.8-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/> }
+                @case ('calm') { <circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/> }
+                @case ('motivated') { <path d="M12 3c2 6-3 7-1 11 2-1 4-3 4-5 5 4 6 11-3 12C3 21 3 13 7 9c0 4 3 4 3 1 0-2 1-5 2-7Z"/> }
+              }
+            </svg>
+          </span>
+          <span>{{ option.label }}</span>
+        </button>
+      }
     </div>
-
-    <section class="intro">
-      <p class="eyebrow">ТВОЇ ЕМОЦІЇ — ТВОЄ КІНО</p>
-
-      <h1>
-        Який у тебе<br />
-        <span>настрій?</span>
-      </h1>
-
-      <p class="subtitle">
-        Прислухайся до себе. Ми підберемо фільм
-        для твого ідеального вечора.
-      </p>
-    </section>
-
-    <section class="moods-grid" aria-label="Вибір настрою">
-      <button
-        *ngFor="let mood of moods"
-        type="button"
-        class="mood-card"
-        [class.selected]="selectedMood === mood.name"
-        [attr.aria-pressed]="selectedMood === mood.name"
-        (click)="selectMood(mood.name)"
-      >
-        <span class="mood-icon" aria-hidden="true">
-          {{ mood.emoji }}
-        </span>
-
-        <span class="mood-name">
-          {{ mood.name }}
-        </span>
-
-        <span class="mood-description">
-          {{ mood.description }}
-        </span>
-
-        <span
-          class="check"
-          *ngIf="selectedMood === mood.name"
-          aria-hidden="true"
-        >
-          ✓
-        </span>
+    <footer class="fm-footer">
+      <ion-button expand="block" class="fm-primary" [disabled]="!filmMoodService.selectedMood()" (click)="continue()">Продовжити</ion-button>
+      <button type="button" class="fm-back" (click)="goBack()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        Назад
       </button>
-    </section>
-
-    <p class="selection-note" *ngIf="selectedMood" aria-live="polite">
-      ✦ Твій настрій: {{ selectedMood }}
-    </p>
-
-    <p class="ready-message" *ngIf="selectionReady" aria-live="polite">
-      Чудово! Твій вибір збережено. Наступний крок — підбір фільму.
-    </p>
-
-    <footer class="mood-footer">
-      <ion-button
-        expand="block"
-        class="find-button"
-        [disabled]="!selectedMood"
-        (click)="findMovie()"
-      >
-        Підібрати фільм
-        <span class="arrow" aria-hidden="true">→</span>
-      </ion-button>
-
-      <ion-button
-        expand="block"
-        fill="clear"
-        class="back-button"
-        routerLink="/genres"
-        [queryParams]="{ genres: genresParam }"
-      >
-        ← Назад до жанрів
-      </ion-button>
-
-      <div class="page-dots" aria-label="Крок 3 з 5">
-        <span></span>
-        <span></span>
-        <span class="active"></span>
-        <span></span>
-        <span></span>
-      </div>
     </footer>
-
   </main>
 </ion-content>

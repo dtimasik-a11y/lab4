@@ -1,42 +1,161 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
-
-/* Core CSS required for Ionic components to work properly */
-html,
-body {
-  font-family: 'Manrope', sans-serif;
-}
 @import "@ionic/angular/css/core.css";
-
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
-
-/* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+body {
+  font-family: var(--fm-font-family);
+  background-color: var(--ion-background-color);
+  color: var(--ion-text-color);
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+ion-content {
+  --background: var(--ion-background-color);
+  --color: var(--ion-text-color);
+}
+
+/* Спільні стилі контентної області (342px / 24px відступи) */
+.screen-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.primary-btn {
+  --background: var(--ion-color-primary);
+  --background-activated: #7a51d8;
+  --border-radius: 14px;
+  --box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
+  height: 52px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 0;
+
+  &.button-disabled {
+    opacity: 0.45;
+  }
+}
+
+/* Сітка карток вибору (жанри / настрої) */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.option-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 12px;
+  background-color: var(--fm-card-bg);
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  color: var(--ion-text-color);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.1s ease;
+
+  ion-icon {
+    font-size: 28px;
+    color: var(--fm-text-secondary);
+    transition: color 0.2s ease;
+  }
+
+  span {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &.selected {
+    border-color: var(--fm-border-selected);
+    background-color: rgba(139, 92, 246, 0.14);
+
+    ion-icon {
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+/* Верхня панель та індикатор прогресу */
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--fm-card-bg);
+  border: none;
+  color: var(--ion-text-color);
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+.progress-track {
+  flex: 1;
+  height: 6px;
+  background-color: var(--fm-card-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--fm-gradient);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.step-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--fm-text-secondary);
+  white-space: nowrap;
+}
+
+.screen-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.screen-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--fm-text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.footer-actions {
+  margin-top: auto;
+  padding-top: 24px;
+}

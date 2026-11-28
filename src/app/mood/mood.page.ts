@@ -1,46 +1,50 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { IonContent, IonButton } from '@ionic/angular';
-import { RouterLink, ActivatedRoute } from '@angular/router';
+
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import {
+  IonContent,
+  IonButton,
+  ToastController
+} from '@ionic/angular';
+
+import { FilmMoodService } from '../services/film-mood.service';
 
 @Component({
   selector: 'app-mood',
   templateUrl: './mood.page.html',
   styleUrls: ['./mood.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonContent, IonButton, RouterLink]
+  imports: [IonContent, IonButton],
 })
 export class MoodPage {
-  selectedMood = '';
-  selectionReady = false;
-  genresParam = '';
+  private router = inject(Router);
+  private toastCtrl = inject(ToastController);
 
-  moods = [
-    { name: 'Веселий', emoji: '😄', description: 'Хочу посміятися' },
-    { name: 'Романтичний', emoji: '💗', description: 'Трохи ніжності' },
-    { name: 'Зворушений', emoji: '🥹', description: 'Сильні емоції' },
-    { name: 'Адреналін', emoji: '😱', description: 'Більше напруги' },
-    { name: 'Спокійний', emoji: '🌙', description: 'Затишний вечір' },
-    { name: 'Задумливий', emoji: '🧠', description: 'Щось глибоке' },
-    { name: 'Сумний', emoji: '😢', description: 'Хочу виплакатися' },
-    { name: 'Мотиваційний', emoji: '🔥', description: 'Надихнутися' },
-    { name: 'Ностальгійний', emoji: '🥹', description: 'Згадати минуле' },
-    { name: 'Загадковий', emoji: '🕵️', description: 'Розгадати таємницю' },
-    { name: 'Пригодницький', emoji: '🗺️', description: 'Хочу пригод' },
-    { name: 'Мрійливий', emoji: '✨', description: 'Втекти в інший світ' }
-  ];
+  readonly filmMoodService = inject(FilmMoodService);
 
-  constructor(private route: ActivatedRoute) {
-    this.genresParam = this.route.snapshot.queryParamMap.get('genres') ?? '';
+  selectMood(id: string): void {
+    this.filmMoodService.selectMood(id);
   }
 
-  selectMood(name: string): void {
-    this.selectedMood = name;
-    this.selectionReady = false;
+  goBack(): void {
+    this.router.navigate(['/genres']);
   }
 
-  findMovie(): void {
-    if (!this.selectedMood) return;
-    this.selectionReady = true;
+  async continue(): Promise<void> {
+    if (!this.filmMoodService.selectedMood()) {
+      return;
+    }
+
+    const { genre, mood } =
+      this.filmMoodService.getSelectionSummary();
+
+    const toast = await this.toastCtrl.create({
+      message: `Обрано: ${genre?.label ?? '—'} • Настрій: ${mood?.label ?? '—'}`,
+      duration: 2500,
+      position: 'top',
+      color: 'primary',
+    });
+
+    await toast.present();
   }
 }

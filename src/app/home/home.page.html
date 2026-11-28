@@ -1,90 +1,23 @@
-
-<ion-content [fullscreen]="true" class="welcome-content">
-  <div class="welcome-screen">
-
-    <!-- Logo -->
-    <header class="brand">
-      <div class="brand-icon">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <rect x="7" y="9" width="34" height="30" rx="7"
-                fill="none" stroke="currentColor" stroke-width="2.5"/>
-          <path d="M7 19h34M7 29h34"
-                stroke="currentColor" stroke-width="2"/>
-          <path d="M19 20v8l8-4z" fill="currentColor"/>
-          <path d="M15 9l5 10M29 9l5 10"
-                stroke="currentColor" stroke-width="2"/>
-        </svg>
-      </div>
-      <span class="brand-name">Film<span>Mood</span></span>
+<ion-content [fullscreen]="true" class="fm-content">
+  <main class="fm-page">
+    <header class="fm-header">
+      <div class="fm-brand"><span class="fm-logo"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="8" y="8" width="84" height="84" rx="10"/>
+  <path d="M27 8v84M73 8v84M8 29h19M8 50h84M8 71h19M73 29h19M73 71h19"/>
+</svg></span><span>FILMMOOD</span></div>
+      <span class="fm-step">1 / 5</span>
     </header>
-
-    <!-- Cinematic hero -->
-    <main class="hero">
-      <div class="hero-art">
-        <div class="light-orb orb-one"></div>
-        <div class="light-orb orb-two"></div>
-        <div class="light-orb orb-three"></div>
-
-        <div class="film-frame">
-          <div class="film-holes">
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-          </div>
-
-          <div class="screen-scene">
-            <div class="moon"></div>
-            <div class="mountain mountain-back"></div>
-            <div class="mountain mountain-front"></div>
-            <div class="scene-glow"></div>
-          </div>
-
-          <div class="film-holes">
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-          </div>
-        </div>
-
-        <div class="floating-star star-one">✦</div>
-        <div class="floating-star star-two">✧</div>
-        <div class="hero-caption">YOUR NEXT STORY AWAITS</div>
-      </div>
-
-      <div class="hero-copy">
-        <p class="eyebrow">YOUR PERSONAL MOVIE GUIDE</p>
-
-        <h1>
-          Твій настрій.<br />
-          <span>Твій фільм.</span>
-        </h1>
-
-        <p class="description">
-          Відкрий історію, яка пасує саме тобі.
-          Знайди свій наступний улюблений фільм.
-        </p>
-      </div>
-    </main>
-
-    <!-- Start -->
-    <footer class="welcome-footer">
-      <button
-        class="start-button"
-        type="button"
-        routerLink="/genres"
-      >
-        <span>Почати</span>
-        <span class="button-arrow">→</span>
-      </button>
-
-      <p class="footer-note">
-        Зроби свій кіновечір особливим
-      </p>
-
-      <div class="page-indicator">
-        <span class="active"></span>
-        <span></span>
-        <span></span>
-      </div>
+    <div class="fm-progress" role="progressbar" aria-label="Крок" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><div style="width: 20%"></div></div>
+    <div class="fm-hero" role="img" aria-label="Кіноплівка"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="8" y="8" width="84" height="84" rx="10"/>
+  <path d="M27 8v84M73 8v84M8 29h19M8 50h84M8 71h19M73 29h19M73 71h19"/>
+</svg></div>
+    <section class="fm-intro">
+      <h1 class="fm-title">Твій настрій.<span>Твій фільм.</span></h1>
+      <p class="fm-description">Дай відповідь на 3 питання, а ми підберемо фільм на вечір.</p>
+    </section>
+    <footer class="fm-footer fm-home-footer">
+      <ion-button expand="block" class="fm-primary" (click)="start()">Почати</ion-button>
     </footer>
-
-  </div>
+  </main>
 </ion-content>

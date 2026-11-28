@@ -1,54 +1,52 @@
-
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { IonContent, IonButton } from '@ionic/angular';
-import { Router, RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { IonContent, IonButton, IonIcon } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import {
+  arrowBackOutline,
+  videocamOutline,
+  happyOutline,
+  rocketOutline,
+  heartOutline,
+  skullOutline,
+  eyeOutline,
+} from 'ionicons/icons';
+import { FilmMoodService } from '../services/film-mood.service';
 
 @Component({
   selector: 'app-genres',
   templateUrl: './genres.page.html',
   styleUrls: ['./genres.page.scss'],
   standalone: true,
-  imports: [
-    CommonModule,
-    IonContent,
-    IonButton,
-    RouterLink
-  ]
+  imports: [IonContent, IonButton, IonIcon],
 })
 export class GenresPage {
-  selectedGenres: string[] = [];
+  private router = inject(Router);
+  readonly filmMoodService = inject(FilmMoodService);
 
-  genres = [
-    { name: 'Драма', icon: '🎭', description: 'Емоції та історії' },
-    { name: 'Комедія', icon: '😂', description: 'Легкість і сміх' },
-    { name: 'Фантастика', icon: '🚀', description: 'Інші світи' },
-    { name: 'Жахи', icon: '👻', description: 'Трохи адреналіну' },
-    { name: 'Романтика', icon: '❤️', description: 'Історії кохання' },
-    { name: 'Трилер', icon: '🔎', description: 'Інтрига до кінця' }
-  ];
-
-  constructor(private router: Router) {}
-
-  toggleGenre(name: string): void {
-    if (this.selectedGenres.includes(name)) {
-      this.selectedGenres = this.selectedGenres.filter(
-        genre => genre !== name
-      );
-    } else {
-      this.selectedGenres = [...this.selectedGenres, name];
-    }
+  constructor() {
+    addIcons({
+      arrowBackOutline,
+      videocamOutline,
+      happyOutline,
+      rocketOutline,
+      heartOutline,
+      skullOutline,
+      eyeOutline,
+    });
   }
 
-  continueToMovies(): void {
-    if (this.selectedGenres.length === 0) {
-      return;
-    }
+  selectGenre(id: string): void {
+    this.filmMoodService.selectGenre(id);
+  }
 
-    this.router.navigate(['/mood'], {
-      queryParams: {
-        genres: this.selectedGenres.join(',')
-      }
-    });
+  goBack(): void {
+    this.router.navigate(['/home']);
+  }
+
+  continue(): void {
+    if (this.filmMoodService.selectedGenre()) {
+      this.router.navigate(['/mood']);
+    }
   }
 }
