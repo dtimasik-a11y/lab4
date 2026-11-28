@@ -83,6 +83,8 @@ http://localhost:8100
 - [Привітальний екран](https://www.figma.com/design/HfQeExUk4zEMO1gnyy0YnM/Untitled?node-id=48-339)
 - [Екран вибору жанру](https://www.figma.com/design/HfQeExUk4zEMO1gnyy0YnM/Untitled?node-id=48-374)
 - [Екран вибору настрою](https://www.figma.com/design/HfQeExUk4zEMO1gnyy0YnM/Untitled?node-id=48-448)
+- [Екран вибору компанії](https://www.figma.com/design/HfQeExUk4zEMO1gnyy0YnM/Untitled?node-id=48-528&t=NRKgWuIUd4XVD0y5-4)
+- [Екран результату пошуку](https://www.figma.com/design/HfQeExUk4zEMO1gnyy0YnM/Untitled?node-id=48-606&t=NRKgWuIUd4XVD0y5-4)
 
 ## Документація
 
