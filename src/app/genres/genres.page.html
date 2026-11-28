@@ -1,0 +1,104 @@
+<ion-content [fullscreen]="true" class="genres-content">
+  <main class="genres-screen">
+
+    <header class="brand">
+      <div class="brand-icon" aria-hidden="true">🎬</div>
+
+      <span class="brand-name">
+        FILM<span>MOOD</span>
+      </span>
+
+      <span class="step">02 / 05</span>
+    </header>
+
+    <div
+      class="progress"
+      role="progressbar"
+      aria-label="Прогрес проходження"
+      aria-valuemin="1"
+      aria-valuemax="5"
+      aria-valuenow="2"
+    >
+      <div class="progress-fill"></div>
+    </div>
+
+    <section class="intro">
+      <p class="eyebrow">КРОК 2 · ТВОЇ УПОДОБАННЯ</p>
+
+      <h1>
+        Що ти любиш<br />
+        <span>дивитися?</span>
+      </h1>
+
+      <p class="subtitle">
+        Обери жанри, які тобі подобаються.
+        Можна вибрати декілька.
+      </p>
+    </section>
+
+    <section class="genres-grid" aria-label="Список жанрів">
+      <button
+        *ngFor="let genre of genres"
+        type="button"
+        class="genre-card"
+        [class.selected]="selectedGenres.includes(genre.name)"
+        [attr.aria-pressed]="selectedGenres.includes(genre.name)"
+        (click)="toggleGenre(genre.name)"
+      >
+        <span class="genre-icon" aria-hidden="true">
+          {{ genre.icon }}
+        </span>
+
+        <span class="genre-name">
+          {{ genre.name }}
+        </span>
+
+        <span class="genre-description">
+          {{ genre.description }}
+        </span>
+
+        <span
+          class="check"
+          *ngIf="selectedGenres.includes(genre.name)"
+          aria-hidden="true"
+        >
+          ✓
+        </span>
+      </button>
+    </section>
+
+    <p class="selected-count" aria-live="polite">
+      ✦ Обрано жанрів: {{ selectedGenres.length }}
+    </p>
+
+    <footer class="genres-footer">
+      <ion-button
+        expand="block"
+        class="continue-button"
+        [disabled]="selectedGenres.length === 0"
+        (click)="continueToMovies()"
+      >
+        Продовжити
+        <span class="button-arrow" aria-hidden="true">→</span>
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="clear"
+        class="back-button"
+        routerLink="/home"
+      >
+        ← Назад
+      </ion-button>
+
+      <div class="page-dots" aria-label="Крок 2 з 5">
+        <span></span>
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </footer>
+
+  </main>
+</ion-content>

@@ -1,0 +1,109 @@
+<ion-content [fullscreen]="true" class="mood-content">
+  <main class="mood-screen">
+
+    <header class="top-bar">
+      <div class="brand-icon" aria-hidden="true">🎬</div>
+
+      <div class="brand-name">
+        FILM<span>MOOD</span>
+      </div>
+
+      <span class="step-label">03 / 05</span>
+    </header>
+
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-label="Прогрес проходження"
+      aria-valuemin="1"
+      aria-valuemax="5"
+      aria-valuenow="3"
+    >
+      <div class="progress-fill"></div>
+    </div>
+
+    <section class="intro">
+      <p class="eyebrow">ТВОЇ ЕМОЦІЇ — ТВОЄ КІНО</p>
+
+      <h1>
+        Який у тебе<br />
+        <span>настрій?</span>
+      </h1>
+
+      <p class="subtitle">
+        Прислухайся до себе. Ми підберемо фільм
+        для твого ідеального вечора.
+      </p>
+    </section>
+
+    <section class="moods-grid" aria-label="Вибір настрою">
+      <button
+        *ngFor="let mood of moods"
+        type="button"
+        class="mood-card"
+        [class.selected]="selectedMood === mood.name"
+        [attr.aria-pressed]="selectedMood === mood.name"
+        (click)="selectMood(mood.name)"
+      >
+        <span class="mood-icon" aria-hidden="true">
+          {{ mood.emoji }}
+        </span>
+
+        <span class="mood-name">
+          {{ mood.name }}
+        </span>
+
+        <span class="mood-description">
+          {{ mood.description }}
+        </span>
+
+        <span
+          class="check"
+          *ngIf="selectedMood === mood.name"
+          aria-hidden="true"
+        >
+          ✓
+        </span>
+      </button>
+    </section>
+
+    <p class="selection-note" *ngIf="selectedMood" aria-live="polite">
+      ✦ Твій настрій: {{ selectedMood }}
+    </p>
+
+    <p class="ready-message" *ngIf="selectionReady" aria-live="polite">
+      Чудово! Твій вибір збережено. Наступний крок — підбір фільму.
+    </p>
+
+    <footer class="mood-footer">
+      <ion-button
+        expand="block"
+        class="find-button"
+        [disabled]="!selectedMood"
+        (click)="findMovie()"
+      >
+        Підібрати фільм
+        <span class="arrow" aria-hidden="true">→</span>
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="clear"
+        class="back-button"
+        routerLink="/genres"
+        [queryParams]="{ genres: genresParam }"
+      >
+        ← Назад до жанрів
+      </ion-button>
+
+      <div class="page-dots" aria-label="Крок 3 з 5">
+        <span></span>
+        <span></span>
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+      </div>
+    </footer>
+
+  </main>
+</ion-content>
