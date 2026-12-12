@@ -91,3 +91,14 @@ test('rejects malformed provider data before it reaches the UI', async t => {
   assert.equal(response.status, 502);
   assert.deepEqual(await response.json(), { error: 'invalid_recommendation' });
 });
+
+test('retries when Gemini repeats an older film from the account history', async t => {
+  const exclude = [{ originalTitle: 'Wall-e', year: 2008 }, { originalTitle: 'Toy Story', year: 1995 }];
+  const next = { ...film, title: 'Рататуй', originalTitle: 'Ratatouille', year: 2007 };
+  let calls = 0;
+  const post = await openApi(t, async () => geminiResponse(calls++ === 0 ? film : next));
+  const response = await post({ ...selection, exclude });
+  assert.equal(response.status, 200);
+  assert.equal(calls, 2);
+  assert.deepEqual(await response.json(), next);
+});

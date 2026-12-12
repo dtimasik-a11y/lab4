@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { ApiError, readSelection } from './recommendation.mjs';
 
-const maxBodyBytes = 4096;
+const maxBodyBytes = 64 * 1024;
 
 async function readJson(request) {
   const chunks = [];
@@ -62,7 +62,13 @@ export function createRecommendationServer({ recommend, allowedOrigin, loadOptio
       const auth = request.headers.authorization;
       if (!/^Bearer [^ ]+$/.test(auth || '')) throw new ApiError(401, 'login_required');
       const selection = readSelection(input, await loadOptions(auth, controller.signal));
-      const recommendation = await recommend(selection, controller.signal);
+      let recommendation;
+      try {
+        recommendation = await recommend(selection, controller.signal);
+      } catch (error) {
+        if (error.message !== 'duplicate_recommendation' || !Array.isArray(selection.exclude) || controller.signal.aborted) throw error;
+        recommendation = await recommend(selection, controller.signal);
+      }
       if (findTrailer && !controller.signal.aborted) {
         recommendation.trailerId = await findTrailer(recommendation, controller.signal);
       }

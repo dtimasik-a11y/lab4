@@ -14,7 +14,7 @@
     }
     @if (movie(); as film) {
       <article class="fm-film" aria-live="polite">
-        <div class="fm-film-cover" aria-hidden="true"><ion-icon [icon]="filmIcon" /></div>
+        <app-film-trailer [film]="film" />
         <div class="fm-film-info">
           <h2>{{ film.title }}</h2>
           <p class="fm-film-meta">
@@ -24,7 +24,6 @@
           <p>{{ film.synopsis }}</p>
           <h3>Чому підійде</h3>
           <p>{{ film.reason }}</p>
-          <app-film-trailer [film]="film" />
           <button class="fm-link" (click)="device.share(film)">Поділитися фільмом</button>
           <p role="status">{{ device.shareStatus() }}</p>
         </div>

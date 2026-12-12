@@ -11,6 +11,7 @@ export interface FilmIdentity {
 
 export interface FilmRecommendation extends FilmIdentity {
   title: string;
+  history?: FilmIdentity[];
   trailerId?: string | null;
   durationMinutes: number;
   synopsis: string;

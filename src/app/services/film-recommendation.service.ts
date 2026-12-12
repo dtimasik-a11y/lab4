@@ -13,7 +13,16 @@ export class FilmRecommendationService {
     const token = session?.data.session?.access_token;
     if (!token) throw new RecommendationError('Увійди повторно.');
     const headers = { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token };
-    const data = { ...selection, exclude };
+    const saved = this.account.last();
+    const history = [...(saved?.history ?? [])];
+    const remember = (film: FilmIdentity) => {
+      if (!history.some(item => sameFilm(item, film))) {
+        history.push({ originalTitle: film.originalTitle, year: film.year });
+      }
+    };
+    if (saved) remember(saved);
+    if (exclude) remember(exclude);
+    const data = { ...selection, exclude: history.slice(-80) };
     const usb = !environment.production && Capacitor.getPlatform() === 'android' && location.hostname === 'localhost' && !location.port;
     let response: Response;
     try {
@@ -49,12 +58,22 @@ export class FilmRecommendationService {
     }
 
     const movie = await response.json() as FilmRecommendation;
+    if (history.some(item => sameFilm(item, movie))) {
+      throw new RecommendationError('Цей фільм уже був у добірці. Спробуй ще раз.');
+    }
+    remember(movie);
+    movie.history = history;
     try {
       return await this.account.save(selection, movie, signal);
     } catch {
       throw new RecommendationError('Не вдалося зберегти фільм. Перевір з’єднання й повтори спробу.');
     }
   }
+}
+
+function sameFilm(left: FilmIdentity, right: FilmIdentity) {
+  const normalize = (title: string) => title.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  return left.year === right.year && normalize(left.originalTitle) === normalize(right.originalTitle);
 }
 
 export class RecommendationError extends Error {}

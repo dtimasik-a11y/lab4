@@ -3,7 +3,7 @@ import { DeviceService } from '../services/device.service';
 import { Component, inject, signal, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonButton, IonContent, IonIcon, IonSpinner } from '@ionic/angular';
-import { arrowBackOutline, filmOutline } from 'ionicons/icons';
+import { arrowBackOutline } from 'ionicons/icons';
 import { FilmProgressComponent } from '../film-progress/film-progress.component';
 import { FilmMoodService } from '../services/film-mood.service';
 import type { FilmRecommendation, FilmSelection } from '../services/film-recommendation';
@@ -27,7 +27,6 @@ export class ResultPage implements OnDestroy {
   protected readonly movie = signal<FilmRecommendation | null>(null);
   protected readonly error = signal('');
   protected readonly loading = signal(false);
-  protected readonly filmIcon = filmOutline;
   protected readonly backIcon = arrowBackOutline;
 
   ionViewWillEnter(): void {
