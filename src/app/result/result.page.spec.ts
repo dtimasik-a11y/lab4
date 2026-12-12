@@ -1,3 +1,4 @@
+import { testOptions } from '../services/options.fixture';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideIonicAngular } from '@ionic/angular';
@@ -22,6 +23,7 @@ describe('ResultPage', () => {
       providers: [provideRouter([]), provideIonicAngular(), { provide: FilmRecommendationService, useValue: { recommend } }],
     }).compileComponents();
     selection = TestBed.inject(FilmMoodService);
+    TestBed.inject(FilmMoodService).setOptions(testOptions);
     selection.selectGenre('fantasy');
     selection.selectMood('calm');
     selection.selectCompany('family');

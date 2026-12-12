@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { DeviceService } from '../services/device.service';
+import { Component, inject, signal, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonButton, IonContent, IonIcon, IonSpinner } from '@ionic/angular';
 import { arrowBackOutline, filmOutline } from 'ionicons/icons';
@@ -13,7 +14,8 @@ import { FilmRecommendationService, RecommendationError } from '../services/film
   styleUrl: './result.page.scss',
   imports: [FilmProgressComponent, IonButton, IonContent, IonIcon, IonSpinner],
 })
-export class ResultPage {
+export class ResultPage implements OnDestroy {
+  readonly device = inject(DeviceService);
   private readonly router = inject(Router);
   private readonly preferences = inject(FilmMoodService);
   private readonly recommendations = inject(FilmRecommendationService);
@@ -33,6 +35,10 @@ export class ResultPage {
     if (!this.movie()) {
       void this.findFilm();
     }
+  }
+
+  ngOnDestroy() {
+    this.currentRequest?.abort();
   }
 
   ionViewWillLeave(): void {

@@ -1,5 +1,3 @@
-import options from '../src/app/services/film-mood-options.json' with { type: 'json' };
-
 export class ApiError extends Error {
   constructor(status, code) {
     super(code);
@@ -19,10 +17,10 @@ function readIdentity(value, status, code) {
   return { originalTitle: value.originalTitle.trim(), year: value.year };
 }
 
-export function readSelection(input) {
-  const genre = options.genres.find(({ id }) => id === input?.genre);
-  const mood = options.moods.find(({ id }) => id === input?.mood);
-  const company = options.companies.find(({ id }) => id === input?.company);
+export function readSelection(input, options) {
+  const genre = options.find(({ kind, id }) => kind === 'genre' && id === input?.genre);
+  const mood = options.find(({ kind, id }) => kind === 'mood' && id === input?.mood);
+  const company = options.find(({ kind, id }) => kind === 'company' && id === input?.company);
   if (!genre || !mood || !company) throw new ApiError(400, 'invalid_selection');
 
   return {

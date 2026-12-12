@@ -1,3 +1,5 @@
+import { testOptions } from './services/options.fixture';
+import { AccountService } from './services/account.service';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -11,10 +13,11 @@ import { FilmMoodService } from './services/film-mood.service';
 
 describe('Film Mood questionnaire', () => {
   it('requires each selection in order and preserves the company when going back', async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes), provideIonicAngular()] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes), { provide: AccountService, useValue: { client: null } }, provideIonicAngular()] });
     const harness = await RouterTestingHarness.create();
     const router = TestBed.inject(Router);
     const preferences = TestBed.inject(FilmMoodService);
+    TestBed.inject(FilmMoodService).setOptions(testOptions);
 
     const genres = await harness.navigateByUrl('/result', GenresPage);
     expect(router.url).toBe('/genres');

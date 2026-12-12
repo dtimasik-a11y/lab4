@@ -11,6 +11,28 @@
     </section>
     <footer class="fm-footer fm-home-footer">
       <ion-button expand="block" class="fm-primary" (click)="start()">Почати</ion-button>
+      @if (account.last(); as film) {
+        <article>
+          <small>Останній підбір</small>
+          <h2>{{ film.title }} · {{ film.year }}</h2>
+          <p>{{ film.synopsis }}</p>
+          <button class="fm-link" (click)="device.share(film)">Поділитися фільмом</button>
+          <p role="status">{{ device.shareStatus() }}</p>
+        </article>
+      } @else { <p>Тут з’явиться твій перший фільм.</p> }
+      @if (device.android) {
+        <details>
+          <summary>Сповіщення</summary>
+          <p>Дозволь сповіщення, щоб отримувати новини Film Mood на цьому пристрої.</p>
+          <button class="fm-link" (click)="device.notifications()">Увімкнути або перевірити</button>
+          <p role="status">{{ device.notice() }}</p>
+        </details>
+      }
+      <nav>
+        <button class="fm-link" (click)="account.reload()">Оновити дані</button>
+        <button class="fm-link" (click)="logout()">Вийти</button>
+      </nav>
+      <p role="alert">{{ error() }}</p>
     </footer>
   </main>
 </ion-content>

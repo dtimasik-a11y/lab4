@@ -1,12 +1,25 @@
 import { computed, Injectable, signal } from '@angular/core';
-import options from './film-mood-options.json';
+
 import type { FilmSelection } from './film-recommendation';
+
+interface Option { kind: string; id: string; label: string }
 
 @Injectable({ providedIn: 'root' })
 export class FilmMoodService {
-  readonly genres = options.genres;
-  readonly moods = options.moods;
-  readonly companies = options.companies;
+  genres: Option[] = [];
+  moods: Option[] = [];
+  companies: Option[] = [];
+
+  setOptions(rows: Option[]) {
+    this.genres = rows.filter(row => row.kind === 'genre');
+    this.moods = rows.filter(row => row.kind === 'mood');
+    this.companies = rows.filter(row => row.kind === 'company');
+    this.reset();
+  }
+
+  hasOptions() {
+    return this.genres.length && this.moods.length && this.companies.length;
+  }
 
   private readonly genre = signal<string | null>(null);
   private readonly mood = signal<string | null>(null);

@@ -26,7 +26,7 @@ function json(response, status, body) {
   response.end(JSON.stringify(body));
 }
 
-export function createRecommendationServer({ recommend, allowedOrigin }) {
+export function createRecommendationServer({ recommend, allowedOrigin, loadOptions }) {
   return createServer({ requestTimeout: 10_000 }, async (request, response) => {
     if (request.url !== '/api/recommendation') {
       json(response, 404, { error: 'not_found' });
@@ -41,7 +41,7 @@ export function createRecommendationServer({ recommend, allowedOrigin }) {
     if (request.method === 'OPTIONS' && isAllowedOrigin) {
       response.writeHead(204, {
         'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization',
       }).end();
       return;
     }
@@ -58,7 +58,10 @@ export function createRecommendationServer({ recommend, allowedOrigin }) {
     const controller = new AbortController();
     response.once('close', () => controller.abort());
     try {
-      const selection = readSelection(await readJson(request));
+      const input = await readJson(request);
+      const auth = request.headers.authorization;
+      if (!/^Bearer [^ ]+$/.test(auth || '')) throw new ApiError(401, 'login_required');
+      const selection = readSelection(input, await loadOptions(auth, controller.signal));
       const recommendation = await recommend(selection, controller.signal);
       if (!response.destroyed) json(response, 200, recommendation);
     } catch (error) {

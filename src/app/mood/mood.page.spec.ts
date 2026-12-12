@@ -1,3 +1,4 @@
+import { testOptions } from '../services/options.fixture';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideIonicAngular } from '@ionic/angular';
@@ -22,6 +23,7 @@ describe('MoodPage', () => {
 
   it('should store only the latest selection', () => {
     const service = TestBed.inject(FilmMoodService);
+    TestBed.inject(FilmMoodService).setOptions(testOptions);
     const options = service.moods;
     fixture.componentInstance.selectMood(options[0].id);
     fixture.componentInstance.selectMood(options[1].id);

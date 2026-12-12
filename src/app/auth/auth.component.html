@@ -1,0 +1,20 @@
+<main>
+  <form (ngSubmit)="submit()" novalidate>
+    <div class="brand">FILMMOOD</div>
+    <h1>{{ register ? 'Створи акаунт' : 'Вхід' }}</h1>
+    <label>Електронна пошта
+      <input type="email" name="email" autocomplete="email" placeholder="name@example.com" [(ngModel)]="email" required>
+    </label>
+    <label>Пароль{{ register ? ' · від 8 символів' : '' }}
+      <input type="password" name="password" [autocomplete]="register ? 'new-password' : 'current-password'" [(ngModel)]="password" required>
+    </label>
+    @if (register) {
+      <label>Повтори пароль
+        <input type="password" name="repeat" autocomplete="new-password" [(ngModel)]="repeat" required>
+      </label>
+    }
+    @if (message()) { <p role="alert">{{ message() }}</p> }
+    <button class="submit" [disabled]="busy()">{{ busy() ? 'Зачекай…' : register ? 'Зареєструватися' : 'Увійти' }}</button>
+    <button type="button" [disabled]="busy()" (click)="switchMode()">{{ register ? 'Уже маю акаунт · Увійти' : 'Створити акаунт' }}</button>
+  </form>
+</main>

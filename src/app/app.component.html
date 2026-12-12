@@ -1,3 +1,15 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  @switch (account.state()) {
+    @case ('login') { <app-auth /> }
+    @case ('ready') { <ion-router-outlet /> }
+    @case ('loading') { <p class="fm-status" role="status">Завантаження…</p> }
+    @default {
+      <section class="fm-status">
+        <p role="alert">{{ account.state() === 'empty' ? 'Варіантів для підбору поки немає.' : 'Не вдалося отримати дані.' }}</p>
+        <button class="fm-link" (click)="account.reload()">Спробувати ще раз</button>
+        <button class="fm-link" (click)="logout()">Вийти</button>
+        <p>{{ message() }}</p>
+      </section>
+    }
+  }
 </ion-app>

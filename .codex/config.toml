@@ -1,2 +1,10 @@
+[mcp_servers.supabase]
+url = "https://mcp.supabase.com/mcp?project_ref=wqqkeljlehxssrdfpskk&read_only=true&features=database"
+enabled_tools = ["list_tables", "list_migrations"]
+
+[mcp_servers.onesignal]
+url = "https://api.onesignal.com/mcp/oauth"
+enabled_tools = ["list_apps", "onesignal_health"]
+
 [mcp_servers.figma]
 url = "https://mcp.figma.com/mcp"

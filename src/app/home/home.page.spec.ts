@@ -1,3 +1,4 @@
+import { AccountService } from '../services/account.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideIonicAngular } from '@ionic/angular';
@@ -12,7 +13,7 @@ describe('HomePage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HomePage],
-      providers: [provideRouter([]), provideIonicAngular()]
+      providers: [provideRouter([]), { provide: AccountService, useValue: { last: () => null } }, provideIonicAngular()]
     }).compileComponents();
 
     fixture = TestBed.createComponent(HomePage);

@@ -13,14 +13,23 @@ const film = {
 
 async function openApi(t, request, apiKey = 'test-key') {
   const recommend = createGeminiRecommender({ apiKey, request });
-  const server = createRecommendationServer({ recommend });
+  const server = createRecommendationServer({ recommend, loadOptions: async () => [
+    { kind: 'genre', id: 'fantasy', label: 'Фантастика' },
+    { kind: 'mood', id: 'calm', label: 'Спокійний' },
+    { kind: 'company', id: 'family', label: 'З родиною' },
+  ] });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   t.after(() => new Promise(resolve => server.close(resolve)));
-  return (body) => fetch(`http://127.0.0.1:${server.address().port}/api/recommendation`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  return (body, authorization = 'Bearer test') => fetch(`http://127.0.0.1:${server.address().port}/api/recommendation`, {
+    method: 'POST', headers: { authorization, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
   });
 }
+
+test('requires authentication', async t => {
+  const post = await openApi(t, () => assert.fail());
+  assert.equal((await post(selection, '')).status, 401);
+});
 
 function geminiResponse(result) {
   return Response.json({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(result) }] } }] });

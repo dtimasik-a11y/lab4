@@ -36,6 +36,10 @@ yarn-error.log
 .env
 .env.*
 !.env.example
+/src/environments/public.generated.ts
+/android/.kotlin/
+/android/app/google-services.json
+*firebase-adminsdk*.json
 
 # IDEs and editors
 .idea/
