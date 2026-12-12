@@ -3,6 +3,15 @@
     <app-film-progress [step]="5" />
     <h1 class="fm-title">Твій фільм на вечір</h1>
 
+    @if (choices().length > 1) {
+      <nav class="film-choices" aria-label="Рекомендації Gemini">
+        @for (choice of choices(); track choice) {
+          <button type="button" [attr.aria-pressed]="movie() === choice" [disabled]="loading()" (click)="movie.set(choice)">
+            {{ choice.title }} · {{ choice.year }}
+          </button>
+        }
+      </nav>
+    }
     @if (movie(); as film) {
       <article class="fm-film" aria-live="polite">
         <div class="fm-film-cover" aria-hidden="true"><ion-icon [icon]="filmIcon" /></div>
@@ -15,6 +24,7 @@
           <p>{{ film.synopsis }}</p>
           <h3>Чому підійде</h3>
           <p>{{ film.reason }}</p>
+          <app-film-trailer [film]="film" />
           <button class="fm-link" (click)="device.share(film)">Поділитися фільмом</button>
           <p role="status">{{ device.shareStatus() }}</p>
         </div>
@@ -31,7 +41,7 @@
     <footer class="fm-footer">
       <ion-button expand="block" class="fm-primary" [disabled]="loading()" (click)="findFilm()">
         @if (error()) { Спробувати ще раз }
-        @else if (movie()) { Інший фільм }
+        @else if (movie()) { Ще один варіант від Gemini }
         @else { Підібрати фільм }
       </ion-button>
       <div class="fm-result-links">

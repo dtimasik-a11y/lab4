@@ -1,14 +1,11 @@
 <ion-content [fullscreen]="true" class="fm-content">
   <main class="fm-page">
     <app-film-progress [step]="1" />
-    <div class="fm-hero" role="img" aria-label="Кіноплівка"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <rect x="8" y="8" width="84" height="84" rx="10"/>
-  <path d="M27 8v84M73 8v84M8 29h19M8 50h84M8 71h19M73 29h19M73 71h19"/>
-</svg></div>
-    <section class="fm-intro">
-      <h1 class="fm-title">Твій настрій.<span>Твій фільм.</span></h1>
-      <p class="fm-description">Дай відповідь на 3 питання, а ми підберемо фільм на вечір.</p>
+    <section class="fm-hero">
+      <img src="assets/cinema.webp" alt="Кінопроєктор у світлі кінозалу" fetchpriority="high">
+      <h1>Що дивимось<br>сьогодні?</h1>
     </section>
+    <p class="fm-description">Обери жанр, настрій і компанію, щоб отримати персональну добірку.</p>
     <footer class="fm-footer fm-home-footer">
       <ion-button expand="block" class="fm-primary" (click)="start()">Почати</ion-button>
       @if (account.last(); as film) {

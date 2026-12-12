@@ -36,3 +36,7 @@
 }
 
 .fm-result-links { display: flex; justify-content: space-between; gap: 16px; }
+
+.film-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.film-choices button { border: 1px solid #4b455b; border-radius: 14px; padding: 10px 14px; color: #ddd8eb; background: #211d2c; }
+.film-choices button[aria-pressed=true] { border-color: #a78bfa; color: white; background: #41305c; }

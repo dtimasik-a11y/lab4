@@ -1,3 +1,4 @@
+import { FilmTrailerComponent } from './film-trailer.component';
 import { DeviceService } from '../services/device.service';
 import { Component, inject, signal, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
@@ -12,7 +13,7 @@ import { FilmRecommendationService, RecommendationError } from '../services/film
   selector: 'app-result',
   templateUrl: './result.page.html',
   styleUrl: './result.page.scss',
-  imports: [FilmProgressComponent, IonButton, IonContent, IonIcon, IonSpinner],
+  imports: [FilmTrailerComponent, FilmProgressComponent, IonButton, IonContent, IonIcon, IonSpinner],
 })
 export class ResultPage implements OnDestroy {
   readonly device = inject(DeviceService);
@@ -22,6 +23,7 @@ export class ResultPage implements OnDestroy {
   private currentRequest?: AbortController;
   private lastSelection?: FilmSelection;
 
+  protected readonly choices = signal<FilmRecommendation[]>([]);
   protected readonly movie = signal<FilmRecommendation | null>(null);
   protected readonly error = signal('');
   protected readonly loading = signal(false);
@@ -30,6 +32,7 @@ export class ResultPage implements OnDestroy {
 
   ionViewWillEnter(): void {
     if (this.preferences.selection() !== this.lastSelection) {
+      this.choices.set([]);
       this.movie.set(null);
     }
     if (!this.movie()) {
@@ -62,7 +65,11 @@ export class ResultPage implements OnDestroy {
 
     try {
       const movie = await this.recommendations.recommend(selection, request.signal, exclude);
-      if (!request.signal.aborted) this.movie.set(movie);
+      if (!request.signal.aborted) {
+        this.choices.update(list => list.some(item => item.originalTitle === movie.originalTitle && item.year === movie.year)
+          ? list : [...list, movie]);
+        this.movie.set(movie);
+      }
     } catch (error) {
       if (!request.signal.aborted) {
         this.error.set(error instanceof RecommendationError ? error.message : 'Не вдалося підібрати фільм. Спробуй ще раз.');
@@ -80,6 +87,7 @@ export class ResultPage implements OnDestroy {
   }
 
   protected restart(): void {
+    this.choices.set([]);
     this.preferences.reset();
     this.movie.set(null);
     void this.router.navigate(['/home'], { replaceUrl: true });

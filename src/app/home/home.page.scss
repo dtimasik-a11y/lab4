@@ -5,12 +5,11 @@ nav { display: flex; justify-content: space-between; }
 summary { padding: 14px 6px; }
 :host { display: block; height: 100%; }
 
-.fm-hero { width: 100%; aspect-ratio: 1 / 1; border-radius: 28px; display: grid; place-items: center;
-  background: linear-gradient(135deg, #8b5cf6, #60a5fa); }
-.fm-hero svg { width: 28%; height: 28%; }
-.fm-intro { margin-top: 28px; }
-.fm-title { margin: 0; color: #fff; font-size: 30px; line-height: 1.3; font-weight: 700; }
-.fm-title span { display: block; color: #8b5cf6; }
-.fm-description { margin: 12px 0 0; color: #8e8d99; font-size: 14px; line-height: 1.35; }
-.fm-home-footer { padding-bottom: 42px; }
-@media (max-height: 740px) { .fm-hero { max-height: 300px; } .fm-intro { margin-top: 20px; } .fm-home-footer { padding-bottom: 22px; } }
+
+.fm-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 218px; border-radius: 24px; display: flex; align-items: end; background: #242035; }
+.fm-hero img, .fm-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fm-hero img { object-fit: cover; z-index: -2; }
+.fm-hero::after { content: ''; background: linear-gradient(15deg, #100e19 0%, transparent 75%); z-index: -1; }
+.fm-hero h1 { margin: 22px; font-size: 34px; font-weight: 700; line-height: 1.06; }
+.fm-description { color: #c8c4d4; line-height: 1.5; }
+.fm-home-footer { padding: 6px 0 34px; }
