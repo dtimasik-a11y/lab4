@@ -22,6 +22,7 @@ export class DeviceService {
   }
 
   async notifications() {
+    if (!config.appId) return this.notice.set('Для цієї збірки ще не задано OneSignal App ID.');
     this.notice.set('Перевіряємо дозвіл…');
     try {
       const sdk = await this.sdk;
