@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideIonicAngular } from '@ionic/angular';
+import { vi } from 'vitest';
 import { HomePage } from './home.page';
 
 describe('HomePage', () => {
@@ -26,7 +27,7 @@ describe('HomePage', () => {
   });
 
   it('should navigate to genres', () => {
-    const navigateSpy = spyOn(router, 'navigate');
+    const navigateSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
     component.start();
 
