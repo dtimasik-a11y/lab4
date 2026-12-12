@@ -18,6 +18,8 @@ npm ci
 
 У двох терміналах з кореня репозиторію запустіть `npm run start:api` та `npm start`. Відкрийте [застосунок](http://localhost:4200). Angular пересилає `/api/recommendation` до локального сервера на `127.0.0.1:8787`.
 
+Для демонстрації перших трьох екранів лабораторної №4 достатньо `npm start`. Дані жанру й настрою є в застосунку.
+
 ## Gemini API
 
 `POST /api/recommendation` приймає `genre`, `mood` і `company` як ID з [переліку варіантів](src/app/services/film-mood-options.json). Для іншого фільму застосунок додає `exclude` з оригінальною назвою та роком попереднього. Сервер перевіряє параметри, запитує структурований JSON у Gemini, перевіряє поля й повертає рекомендацію. Ключ використовується тільки сервером. Модель за замовчуванням — `gemini-3.1-flash-lite`. Її можна змінити через `GEMINI_MODEL`.
@@ -59,7 +61,7 @@ npm run build
    ```
 
 3. Підтвердьте доступ у браузері та відкрийте нову сесію Codex. Для перегляду стану серверів у CLI скористайтеся `/mcp`.
-4. Попросіть Codex через Figma MCP прочитати структуру привітального фрейму `48:339`, посилання на який є в [DESIGN.md](src/docs/DESIGN.md#макети-figma). Отримання структури фрейму підтверджує, що ваш акаунт має доступ до конкретного макета.
+4. Попросіть Codex через Figma MCP прочитати структуру привітального фрейму `48:339`, посилання на який є в [DESIGN.md](DESIGN.md#макети-figma). Отримання структури фрейму підтверджує, що ваш акаунт має доступ до конкретного макета.
 
 Доступ до файлу визначається правами вашого акаунта Figma. OAuth-дані зберігаються локально в Codex. Для повторного входу або діагностики скористайтеся [навичкою Figma MCP](.agents/skills/figma-to-ionic-screen/SKILL.md). [Документація Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) · [Документація Figma MCP](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)
 
@@ -67,9 +69,10 @@ npm run build
 
 | Файл | Зміст |
 | --- | --- |
-| [DESIGN.md](src/docs/DESIGN.md) | П’ять фреймів Figma, реалізовані стани та стилі |
+| [DESIGN.md](DESIGN.md) | Фрейми Figma, реалізовані стани та стилі |
 | [AGENTS.md](AGENTS.md) | Інструкції для роботи агента в репозиторії |
-| [first-screens.md](src/docs/first-screens.md) | Лабораторне завдання та критерії приймання |
+| [first-screens.md](docs/first-screens.md) | Лабораторне завдання та критерії приймання |
+| [Звіт лабораторної №4](docs/lab4-report.md) | Аудит критеріїв, результати та матеріали для захисту |
 | [initial-state.md](src/docs/initial-state.md) | Вихідний стан проєкту |
 | [verification.md](src/docs/verification.md) | Перевірки сценарію, API й дизайну |
 | [SKILL.md](.agents/skills/figma-to-ionic-screen/SKILL.md) | Робота з Figma MCP і перенесення макетів у Ionic |
