@@ -1,4 +1,5 @@
 import { createRecommendationServer } from './api.mjs';
+import { findTrailer } from './trailer.mjs';
 import { loadOptions } from './options.mjs';
 import { createGeminiRecommender } from './recommendation.mjs';
 import { loadKey } from './encrypted-env.mjs';
@@ -11,6 +12,7 @@ const server = createRecommendationServer({
     model: process.env.GEMINI_MODEL || undefined,
   }),
   loadOptions,
+  findTrailer,
   allowedOrigin: process.env.FILM_MOOD_APP_ORIGIN,
 });
 

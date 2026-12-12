@@ -1,4 +1,5 @@
 
+import { FilmTrailerComponent } from '../result/film-trailer.component';
 import { DeviceService } from '../services/device.service';
 import { AccountService } from '../services/account.service';
 import { Component, inject, signal } from '@angular/core';
@@ -12,7 +13,7 @@ import { FilmProgressComponent } from '../film-progress/film-progress.component'
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
   standalone: true,
-  imports: [IonContent, IonButton, FilmProgressComponent],
+  imports: [FilmTrailerComponent, IonContent, IonButton, FilmProgressComponent],
 })
 export class HomePage {
   readonly device = inject(DeviceService);

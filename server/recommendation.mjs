@@ -36,13 +36,14 @@ const schema = {
   additionalProperties: false,
   properties: {
     title: { type: 'string', description: 'Відома українська назва або оригінальна назва' },
+    englishTitle: { type: 'string', description: 'Назва фільму в міжнародному англомовному прокаті для пошуку трейлера' },
     originalTitle: { type: 'string', description: 'Оригінальна назва' },
     year: { type: 'integer', minimum: 1888, maximum: maxYear },
     durationMinutes: { type: 'integer', minimum: 1, maximum: 600 },
     synopsis: { type: 'string', description: 'Одне або два короткі речення українською без спойлерів' },
     reason: { type: 'string', description: 'Одне коротке речення українською про відповідність побажанням' },
   },
-  required: ['title', 'originalTitle', 'year', 'durationMinutes', 'synopsis', 'reason'],
+  required: ['englishTitle', 'title', 'originalTitle', 'year', 'durationMinutes', 'synopsis', 'reason'],
 };
 
 function readRecommendation(candidate, exclude) {
@@ -66,7 +67,7 @@ function readRecommendation(candidate, exclude) {
     throw new ApiError(502, 'duplicate_recommendation');
   }
 
-  return { ...identity, title: title.trim(), durationMinutes, synopsis: synopsis.trim(), reason: reason.trim() };
+  return { ...identity, ...(isText(result.englishTitle, titleLimit) && { englishTitle: result.englishTitle.trim() }), title: title.trim(), durationMinutes, synopsis: synopsis.trim(), reason: reason.trim() };
 }
 
 export function createGeminiRecommender({ apiKey, model = 'gemini-3.1-flash-lite', request = fetch }) {

@@ -26,7 +26,7 @@ function json(response, status, body) {
   response.end(JSON.stringify(body));
 }
 
-export function createRecommendationServer({ recommend, allowedOrigin, loadOptions }) {
+export function createRecommendationServer({ recommend, allowedOrigin, loadOptions, findTrailer }) {
   return createServer({ requestTimeout: 10_000 }, async (request, response) => {
     if (request.url !== '/api/recommendation') {
       json(response, 404, { error: 'not_found' });
@@ -63,6 +63,9 @@ export function createRecommendationServer({ recommend, allowedOrigin, loadOptio
       if (!/^Bearer [^ ]+$/.test(auth || '')) throw new ApiError(401, 'login_required');
       const selection = readSelection(input, await loadOptions(auth, controller.signal));
       const recommendation = await recommend(selection, controller.signal);
+      if (findTrailer && !controller.signal.aborted) {
+        recommendation.trailerId = await findTrailer(recommendation, controller.signal);
+      }
       if (!response.destroyed) json(response, 200, recommendation);
     } catch (error) {
       if (response.destroyed) return;

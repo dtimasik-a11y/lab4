@@ -13,6 +13,7 @@
           <small>Останній підбір</small>
           <h2>{{ film.title }} · {{ film.year }}</h2>
           <p>{{ film.synopsis }}</p>
+          <app-film-trailer [film]="film" />
           <button class="fm-link" (click)="device.share(film)">Поділитися фільмом</button>
           <p role="status">{{ device.shareStatus() }}</p>
         </article>
