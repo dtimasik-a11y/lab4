@@ -1,0 +1,22 @@
+<ion-content [fullscreen]="true" class="fm-content">
+  <main class="fm-page">
+    <app-film-progress [step]="4" />
+    <h1 class="fm-title">З ким дивишся?</h1>
+    <p class="fm-subtitle">Обери компанію для перегляду</p>
+    <div class="fm-grid" role="group" aria-label="Компанія для перегляду">
+      @for (option of selection.companies; track option.id) {
+        <button type="button" class="fm-option" [class.selected]="selection.selectedCompany() === option.id"
+          [attr.aria-pressed]="selection.selectedCompany() === option.id" (click)="selection.selectCompany(option.id)">
+          <span class="fm-option-icon" aria-hidden="true"><ion-icon [icon]="icons[option.id]" /></span>
+          <span>{{ option.label }}</span>
+        </button>
+      }
+    </div>
+    <footer class="fm-footer">
+      <ion-button expand="block" class="fm-primary" [disabled]="!selection.selection()" (click)="continue()">Підібрати фільм</ion-button>
+      <button type="button" class="fm-back" (click)="goBack()">
+        <ion-icon [icon]="backIcon" aria-hidden="true" /> Назад
+      </button>
+    </footer>
+  </main>
+</ion-content>

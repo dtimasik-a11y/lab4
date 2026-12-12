@@ -1,0 +1,38 @@
+:host { display: block; height: 100%; }
+
+.fm-film {
+  margin: 16px 0 0;
+  overflow: hidden;
+  border: 1px solid #2c2b38;
+  border-radius: 16px;
+  background: #1a1a24;
+}
+
+.fm-film-cover {
+  display: grid;
+  min-height: 138px;
+  place-items: center;
+  background: var(--fm-gradient);
+  color: #fff;
+  font-size: 56px;
+}
+
+.fm-film-info {
+  padding: 16px;
+
+  h2 { margin: 0; font-size: 22px; }
+  h3 { margin: 16px 0 0; font-size: 14px; }
+  p { margin: 8px 0 0; font-size: 14px; line-height: 1.45; }
+  .fm-film-meta { color: #b6b5c4; }
+}
+
+.fm-film-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: #c4b5fd;
+}
+
+.fm-result-links { display: flex; justify-content: space-between; gap: 16px; }

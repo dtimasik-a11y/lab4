@@ -1,8 +1,8 @@
-# Film Mood
+# Film Mood 1.1.0
 
-Film Mood — мобільний прототип підбору фільмів за жанром і настроєм. Написаний на Ionic, Angular і TypeScript. Для Android використовується Capacitor.
+Film Mood підбирає один фільм за жанром, настроєм і компанією. Інтерфейс написаний на Ionic, Angular і TypeScript. Для Android використовується Capacitor.
 
-Користувач починає на привітальному екрані, обирає один із шести жанрів і один із шести настроїв. Вибір зберігається під час навігації. На останньому реалізованому екрані застосунок показує короткий підсумок вибору. Екрани вибору компанії та результату наразі існують у Figma. Дані жанрів і настроїв локальні, а інтеграція з каталогом фільмів ще попереду.
+Після привітання користувач обирає жанр, настрій і компанію. На кроці 5 застосунок автоматично запитує рекомендацію в Gemini. Результат містить назву, рік, тривалість, короткий опис і пояснення підбору. Можна попросити інший фільм, повернутися до вибору або почати спочатку.
 
 ## Запуск
 
@@ -12,18 +12,34 @@ Film Mood — мобільний прототип підбору фільмів 
 git clone --branch lab4 https://github.com/dtimasik-a11y/lab4.git film-mood
 cd film-mood
 npm ci
-npm start
 ```
 
-Відкрийте [локальний застосунок](http://localhost:4200). Команди перевірки можна запускати окремо.
+Якщо `GEMINI_API_KEY` уже є в середовищі, сервер підхопить його. Інакше створіть ключ у [Google AI Studio](https://aistudio.google.com/apikey), скопіюйте `.env.example` до локального `.env` і впишіть ключ у `GEMINI_API_KEY`. Файл `.env` виключено з Git.
+
+У двох терміналах з кореня репозиторію запустіть `npm run start:api` та `npm start`. Відкрийте [застосунок](http://localhost:4200). Angular пересилає `/api/recommendation` до локального сервера на `127.0.0.1:8787`.
+
+## Gemini API
+
+`POST /api/recommendation` приймає `genre`, `mood` і `company` як ID з [переліку варіантів](src/app/services/film-mood-options.json). Для іншого фільму застосунок додає `exclude` з оригінальною назвою та роком попереднього. Сервер перевіряє параметри, запитує структурований JSON у Gemini, перевіряє поля й повертає рекомендацію. Ключ використовується тільки сервером. Модель за замовчуванням — `gemini-3.1-flash-lite`. Її можна змінити через `GEMINI_MODEL`.
+
+Для розгортання вебверсії опублікуйте `www/` і проксіюйте `/api/recommendation` до Node-сервера під тим самим доменом. Налаштуйте видачу `index.html` для маршрутів Angular. За замовчуванням API слухає тільки loopback. Публічний проксі має обмежувати запити до API, щоб керувати квотою Gemini. Докладніше про зберігання ключа є в [довідці Gemini](https://ai.google.dev/gemini-api/docs/api-key).
+
+## Перевірки
 
 ```sh
 npm run lint
 npm test -- --watch=false
+npm run test:api
 npm run build
 ```
 
-`npm run build` записує вебзбірку у `www/`. Для запуску на Android після збірки виконайте `npx cap sync android` і `npx cap open android`. Для цього потрібні Android Studio та налаштований Android SDK.
+Автоматичні тести API використовують тестові відповіді й працюють без ключа. Маршрут для ручного проходження і стани помилок є в [перевірках](src/docs/verification.md).
+
+## Android
+
+Для встановленого Android-застосунку вкажіть HTTPS-адресу розгорнутого `/api/recommendation` у `recommendationApiUrl` у [production-конфігурації Angular](src/environments/environment.prod.ts). На Node-сервері дозвольте `FILM_MOOD_APP_ORIGIN=https://localhost`, якщо використовується стандартний origin Capacitor. У клієнтській конфігурації потрібна лише адреса API. [Налаштування Capacitor](https://capacitorjs.com/docs/config)
+
+Зберіть застосунок командою `npm run build`, синхронізуйте Android-проєкт через `npx cap sync android` і відкрийте його через `npx cap open android`. Потрібні Android Studio та Android SDK.
 
 ## Figma MCP у Codex
 
@@ -55,4 +71,5 @@ npm run build
 | [AGENTS.md](AGENTS.md) | Інструкції для роботи агента в репозиторії |
 | [first-screens.md](src/docs/first-screens.md) | Лабораторне завдання та критерії приймання |
 | [initial-state.md](src/docs/initial-state.md) | Вихідний стан проєкту |
+| [verification.md](src/docs/verification.md) | Перевірки сценарію, API й дизайну |
 | [SKILL.md](.agents/skills/figma-to-ionic-screen/SKILL.md) | Робота з Figma MCP і перенесення макетів у Ionic |

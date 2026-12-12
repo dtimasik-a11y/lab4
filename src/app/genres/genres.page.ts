@@ -1,40 +1,20 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { IonContent, IonButton, IonIcon } from '@ionic/angular';
-import { addIcons } from 'ionicons';
-import {
-  arrowBackOutline,
-  videocamOutline,
-  happyOutline,
-  rocketOutline,
-  heartOutline,
-  skullOutline,
-  eyeOutline,
-} from 'ionicons/icons';
+import { IonContent, IonButton } from '@ionic/angular';
 import { FilmMoodService } from '../services/film-mood.service';
+
+import { FilmProgressComponent } from '../film-progress/film-progress.component';
 
 @Component({
   selector: 'app-genres',
   templateUrl: './genres.page.html',
   styleUrls: ['./genres.page.scss'],
   standalone: true,
-  imports: [IonContent, IonButton, IonIcon],
+  imports: [IonContent, IonButton, FilmProgressComponent],
 })
 export class GenresPage {
   private router = inject(Router);
   readonly filmMoodService = inject(FilmMoodService);
-
-  constructor() {
-    addIcons({
-      arrowBackOutline,
-      videocamOutline,
-      happyOutline,
-      rocketOutline,
-      heartOutline,
-      skullOutline,
-      eyeOutline,
-    });
-  }
 
   selectGenre(id: string): void {
     this.filmMoodService.selectGenre(id);

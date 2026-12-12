@@ -1,35 +1,25 @@
-import { Injectable, signal } from '@angular/core';
-
-interface FilmMoodOption {
-  id: string;
-  label: string;
-  icon: string;
-}
+import { computed, Injectable, signal } from '@angular/core';
+import options from './film-mood-options.json';
+import type { FilmSelection } from './film-recommendation';
 
 @Injectable({ providedIn: 'root' })
 export class FilmMoodService {
-  readonly genres: readonly FilmMoodOption[] = [
-    { id: 'drama', label: 'Драма', icon: 'videocam-outline' },
-    { id: 'comedy', label: 'Комедія', icon: 'happy-outline' },
-    { id: 'fantasy', label: 'Фантастика', icon: 'rocket-outline' },
-    { id: 'romance', label: 'Романтика', icon: 'heart-outline' },
-    { id: 'horror', label: 'Жахи', icon: 'skull-outline' },
-    { id: 'thriller', label: 'Трилер', icon: 'eye-outline' },
-  ];
-
-  readonly moods: readonly FilmMoodOption[] = [
-    { id: 'happy', label: 'Веселий', icon: 'sunny-outline' },
-    { id: 'energetic', label: 'Енергійний', icon: 'flash-outline' },
-    { id: 'sad', label: 'Сумний', icon: 'rainy-outline' },
-    { id: 'romantic', label: 'Романтичний', icon: 'heart-circle-outline' },
-    { id: 'calm', label: 'Спокійний', icon: 'leaf-outline' },
-    { id: 'motivated', label: 'Мотиваційний', icon: 'flame-outline' },
-  ];
+  readonly genres = options.genres;
+  readonly moods = options.moods;
+  readonly companies = options.companies;
 
   private readonly genre = signal<string | null>(null);
   private readonly mood = signal<string | null>(null);
+  private readonly company = signal<string | null>(null);
   readonly selectedGenre = this.genre.asReadonly();
   readonly selectedMood = this.mood.asReadonly();
+  readonly selectedCompany = this.company.asReadonly();
+  readonly selection = computed<FilmSelection | null>(() => {
+    const genre = this.genre();
+    const mood = this.mood();
+    const company = this.company();
+    return genre && mood && company ? { genre, mood, company } : null;
+  });
 
   selectGenre(id: string): void {
     if (this.genres.some(option => option.id === id)) {
@@ -43,10 +33,15 @@ export class FilmMoodService {
     }
   }
 
-  getSelectionSummary() {
-    return {
-      genre: this.genres.find(option => option.id === this.genre()),
-      mood: this.moods.find(option => option.id === this.mood()),
-    };
+  selectCompany(id: string): void {
+    if (this.companies.some(option => option.id === id)) {
+      this.company.set(id);
+    }
+  }
+
+  reset(): void {
+    this.genre.set(null);
+    this.mood.set(null);
+    this.company.set(null);
   }
 }

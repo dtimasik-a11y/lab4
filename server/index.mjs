@@ -1,0 +1,14 @@
+import { createRecommendationServer } from './api.mjs';
+import { createGeminiRecommender } from './recommendation.mjs';
+
+const host = process.env.FILM_MOOD_API_HOST || '127.0.0.1';
+const port = Number(process.env.FILM_MOOD_API_PORT || 8787);
+const server = createRecommendationServer({
+  recommend: createGeminiRecommender({
+    apiKey: process.env.GEMINI_API_KEY,
+    model: process.env.GEMINI_MODEL || undefined,
+  }),
+  allowedOrigin: process.env.FILM_MOOD_APP_ORIGIN,
+});
+
+server.listen(port, host, () => console.log(`Film Mood API listening on ${host}:${port}`));

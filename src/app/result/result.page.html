@@ -1,0 +1,41 @@
+<ion-content [fullscreen]="true" class="fm-content">
+  <main class="fm-page">
+    <app-film-progress [step]="5" />
+    <h1 class="fm-title">Твій фільм на вечір</h1>
+
+    @if (movie(); as film) {
+      <article class="fm-film" aria-live="polite">
+        <div class="fm-film-cover" aria-hidden="true"><ion-icon [icon]="filmIcon" /></div>
+        <div class="fm-film-info">
+          <h2>{{ film.title }}</h2>
+          <p class="fm-film-meta">
+            @if (film.title !== film.originalTitle) { {{ film.originalTitle }} · }
+            {{ film.year }} · {{ film.durationMinutes }} хв
+          </p>
+          <p>{{ film.synopsis }}</p>
+          <h3>Чому підійде</h3>
+          <p>{{ film.reason }}</p>
+        </div>
+      </article>
+    }
+
+    @if (loading()) {
+      <p class="fm-film-message" role="status"><ion-spinner aria-hidden="true" /> Підбираємо фільм…</p>
+    }
+    @if (error(); as message) {
+      <p class="fm-film-message" role="alert">{{ message }}</p>
+    }
+
+    <footer class="fm-footer">
+      <ion-button expand="block" class="fm-primary" [disabled]="loading()" (click)="findFilm()">
+        @if (error()) { Спробувати ще раз }
+        @else if (movie()) { Інший фільм }
+        @else { Підібрати фільм }
+      </ion-button>
+      <div class="fm-result-links">
+        <button type="button" class="fm-back" (click)="goBack()"><ion-icon [icon]="backIcon" aria-hidden="true" /> Назад</button>
+        <button type="button" class="fm-back" (click)="restart()">Почати спочатку</button>
+      </div>
+    </footer>
+  </main>
+</ion-content>

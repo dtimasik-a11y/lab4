@@ -1,13 +1,6 @@
 <ion-content [fullscreen]="true" class="fm-content">
   <main class="fm-page">
-    <header class="fm-header">
-      <div class="fm-brand"><span class="fm-logo"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <rect x="8" y="8" width="84" height="84" rx="10"/>
-  <path d="M27 8v84M73 8v84M8 29h19M8 50h84M8 71h19M73 29h19M73 71h19"/>
-</svg></span><span>FILMMOOD</span></div>
-      <span class="fm-step">3 / 5</span>
-    </header>
-    <div class="fm-progress" role="progressbar" aria-label="Крок" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3"><div style="width: 60%"></div></div>
+    <app-film-progress [step]="3" />
     <h1 class="fm-title">Обери настрій</h1>
     <p class="fm-subtitle">Який у тебе настрій сьогодні?</p>
     <div class="fm-grid" role="group" aria-label="Обери настрій">

@@ -1,25 +1,19 @@
-
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import {
-  IonContent,
-  IonButton,
-  ToastController
-} from '@ionic/angular';
-
+import { IonContent, IonButton } from '@ionic/angular';
 import { FilmMoodService } from '../services/film-mood.service';
+
+import { FilmProgressComponent } from '../film-progress/film-progress.component';
 
 @Component({
   selector: 'app-mood',
   templateUrl: './mood.page.html',
   styleUrls: ['./mood.page.scss'],
   standalone: true,
-  imports: [IonContent, IonButton],
+  imports: [IonContent, IonButton, FilmProgressComponent],
 })
 export class MoodPage {
   private router = inject(Router);
-  private toastCtrl = inject(ToastController);
-
   readonly filmMoodService = inject(FilmMoodService);
 
   selectMood(id: string): void {
@@ -30,21 +24,9 @@ export class MoodPage {
     this.router.navigate(['/genres']);
   }
 
-  async continue(): Promise<void> {
-    if (!this.filmMoodService.selectedMood()) {
-      return;
+  continue(): void {
+    if (this.filmMoodService.selectedMood()) {
+      void this.router.navigate(['/company']);
     }
-
-    const { genre, mood } =
-      this.filmMoodService.getSelectionSummary();
-
-    const toast = await this.toastCtrl.create({
-      message: `Обрано: ${genre?.label ?? '—'} • Настрій: ${mood?.label ?? '—'}`,
-      duration: 2500,
-      position: 'top',
-      color: 'primary',
-    });
-
-    await toast.present();
   }
 }
