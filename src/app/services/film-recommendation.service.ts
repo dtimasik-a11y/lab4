@@ -17,7 +17,7 @@ export class FilmRecommendationService {
     const history = [...(saved?.history ?? [])];
     const remember = (film: FilmIdentity) => {
       if (!history.some(item => sameFilm(item, film))) {
-        history.push({ originalTitle: film.originalTitle, year: film.year });
+        history.push({ originalTitle: film.originalTitle, title: film.title, englishTitle: film.englishTitle, year: film.year });
       }
     };
     if (saved) remember(saved);
@@ -73,7 +73,9 @@ export class FilmRecommendationService {
 
 function sameFilm(left: FilmIdentity, right: FilmIdentity) {
   const normalize = (title: string) => title.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-  return left.year === right.year && normalize(left.originalTitle) === normalize(right.originalTitle);
+  const leftNames = [left.originalTitle, left.title, left.englishTitle].filter((name): name is string => !!name).map(normalize);
+  const rightNames = [right.originalTitle, right.title, right.englishTitle].filter((name): name is string => !!name).map(normalize);
+  return leftNames.some(name => rightNames.includes(name));
 }
 
 export class RecommendationError extends Error {}

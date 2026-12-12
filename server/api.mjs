@@ -63,11 +63,13 @@ export function createRecommendationServer({ recommend, allowedOrigin, loadOptio
       if (!/^Bearer [^ ]+$/.test(auth || '')) throw new ApiError(401, 'login_required');
       const selection = readSelection(input, await loadOptions(auth, controller.signal));
       let recommendation;
-      try {
-        recommendation = await recommend(selection, controller.signal);
-      } catch (error) {
-        if (error.message !== 'duplicate_recommendation' || !Array.isArray(selection.exclude) || controller.signal.aborted) throw error;
-        recommendation = await recommend(selection, controller.signal);
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          recommendation = await recommend(selection, controller.signal);
+          break;
+        } catch (error) {
+          if (error.message !== 'duplicate_recommendation' || !Array.isArray(selection.exclude) || controller.signal.aborted || attempt === 2) throw error;
+        }
       }
       if (findTrailer && !controller.signal.aborted) {
         recommendation.trailerId = await findTrailer(recommendation, controller.signal);

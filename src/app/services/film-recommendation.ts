@@ -6,6 +6,8 @@ export interface FilmSelection {
 
 export interface FilmIdentity {
   originalTitle: string;
+  title?: string;
+  englishTitle?: string;
   year: number;
 }
 

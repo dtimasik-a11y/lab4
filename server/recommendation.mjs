@@ -14,7 +14,14 @@ function readIdentity(value, status, code) {
   if (!isText(value?.originalTitle, titleLimit) || !isYear(value.year)) {
     throw new ApiError(status, code);
   }
-  return { originalTitle: value.originalTitle.trim(), year: value.year };
+  const result = { originalTitle: value.originalTitle.trim(), year: value.year };
+  for (const key of ['title', 'englishTitle']) {
+    if (value[key] !== undefined) {
+      if (!isText(value[key], titleLimit)) throw new ApiError(status, code);
+      result[key] = value[key].trim();
+    }
+  }
+  return result;
 }
 
 function readExclusions(value) {
@@ -71,8 +78,10 @@ function readRecommendation(candidate, exclude) {
     throw new ApiError(502, 'invalid_recommendation');
   }
   const normalize = title => title.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-  if ([].concat(exclude ?? []).some(item => item.year === identity.year &&
-      normalize(item.originalTitle) === normalize(identity.originalTitle))) {
+  const candidateNames = [identity.originalTitle, result.title, result.englishTitle].filter(Boolean).map(normalize);
+  if ([].concat(exclude ?? []).some(item =>
+      [item.originalTitle, item.title, item.englishTitle].filter(Boolean).map(normalize)
+        .some(name => candidateNames.includes(name)))) {
     throw new ApiError(502, 'duplicate_recommendation');
   }
 

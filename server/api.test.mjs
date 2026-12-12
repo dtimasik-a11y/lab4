@@ -102,3 +102,14 @@ test('retries when Gemini repeats an older film from the account history', async
   assert.equal(calls, 2);
   assert.deepEqual(await response.json(), next);
 });
+
+test('rejects a repeated Ukrainian title even with another original title and year', async t => {
+  const first = { ...film, title: 'Реінкарнація', originalTitle: 'Hereditary', year: 2018 };
+  const duplicate = { ...film, title: 'Реінкарнація', originalTitle: 'Another Name', year: 2019 };
+  const alternative = { ...film, title: 'Маяк', originalTitle: 'The Lighthouse', year: 2019 };
+  let calls = 0;
+  const post = await openApi(t, async () => geminiResponse(calls++ ? alternative : duplicate));
+  const response = await post({ ...selection, exclude: [{ title: first.title, originalTitle: first.originalTitle, year: first.year }] });
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).title, 'Маяк');
+});
